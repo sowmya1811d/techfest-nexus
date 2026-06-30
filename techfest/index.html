@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TECHFEST 2026 — NEXUS</title>
+<meta name="description" content="TECHFEST 2026 · NEXUS — three days where ideas compile into reality. An immersive 3D journey through AI, robotics, Web3, security, XR and design." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sora:wght@200;300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- boot / loader -->
+<div id="loader">
+  <div class="loader-mark">TECH<span>FEST</span></div>
+  <div class="loader-bar"><i id="loaderFill"></i></div>
+  <div class="loader-pct" id="loaderPct">INITIALISING NEXUS · 0%</div>
+</div>
+
+<!-- 3D canvas -->
+<canvas id="scene"></canvas>
+<div id="scene-overlay"></div>
+
+<!-- top bar -->
+<header class="topbar">
+  <div class="brand">TECH<span>FEST</span> · 26</div>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#register">Register</a>
+  </nav>
+</header>
+
+<!-- side progress dots -->
+<nav class="dots" id="dots" aria-label="Scroll progress"></nav>
+
+<main>
+  <!-- HERO -->
+  <section class="panel" id="hero">
+    <div class="wrap">
+      <span class="eyebrow reveal">SRM University–AP · July 13–15, 2026</span>
+      <h1 class="hero-title reveal d1">TECHFEST<span class="line2">NEXUS</span></h1>
+      <p class="hero-tag reveal d2">Three days where ideas compile into reality. Build, break, and ship alongside the people who'll define what's next.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#register" class="btn">Claim your pass</a>
+        <a href="#about" class="btn ghost">Take the tour</a>
+      </div>
+      <div class="countdown reveal d3" id="countdown" aria-label="Countdown to the festival"></div>
+    </div>
+    <div class="scroll-hint"><span>Scroll to enter</span><span class="bar"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="panel" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <span class="eyebrow reveal">// the signal</span>
+        <h2 class="reveal d1">A festival shaped like a&nbsp;machine that thinks.</h2>
+        <p class="reveal d2">NEXUS is the core of TECHFEST 2026 — a living system of hackathons, arenas, workshops and showcases. Everything you build here connects to everything else. Walk in with an idea; walk out with a working thing and a crew that helped you ship it.</p>
+      </div>
+      <div class="stats reveal d2" aria-label="Festival by the numbers">
+        <div class="stat"><div class="n">50+</div><div class="l">Events</div></div>
+        <div class="stat"><div class="n">12K+</div><div class="l">Builders</div></div>
+        <div class="stat"><div class="n">120</div><div class="l">Colleges</div></div>
+        <div class="stat"><div class="n">₹6L</div><div class="l">Prize pool</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section class="panel" id="tracks">
+    <div class="wrap">
+      <div class="tracks-head">
+        <div>
+          <span class="eyebrow reveal">// six orbits</span>
+          <h2 class="reveal d1">Pick your track.<br />Each one is its own world.</h2>
+        </div>
+        <p class="reveal d2">Tap a node in the ring above, or a card below, to open its events.</p>
+      </div>
+      <div class="track-grid" id="trackGrid"><!-- cards injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="panel" id="schedule">
+    <div class="wrap">
+      <span class="eyebrow reveal">// three days</span>
+      <h2 class="reveal d1" style="font-size:clamp(2rem,5vw,3.4rem)">The arc of the weekend.</h2>
+      <div class="timeline">
+        <div class="day reveal d1">
+          <div class="idx">DAY 01 · IGNITION</div>
+          <h3>Arrive &amp; spark</h3>
+          <ul><li>Opening keynote</li><li>Hackathon kickoff</li><li>Track qualifiers</li><li>Night: synth set</li></ul>
+        </div>
+        <div class="day reveal d2">
+          <div class="idx">DAY 02 · BUILD</div>
+          <h3>Heads down</h3>
+          <ul><li>24-hour hack</li><li>Hands-on workshops</li><li>Robotics arena</li><li>CTF finals</li></ul>
+        </div>
+        <div class="day reveal d3">
+          <div class="idx">DAY 03 · LAUNCH</div>
+          <h3>Ship &amp; celebrate</h3>
+          <ul><li>Demo expo</li><li>Grand finals</li><li>Awards night</li><li>Headline show</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="panel" id="register">
+    <div class="wrap">
+      <span class="eyebrow reveal" style="justify-content:center">// the gate is open</span>
+      <h2 class="reg-title reveal d1">Step <em>through</em>.</h2>
+      <p class="reg-sub reveal d2">Doors open July 13, 2026 · Passes are limited</p>
+      <div class="reveal d3"><a href="#" class="btn" id="regBtn">Claim your pass</a></div>
+    </div>
+  </section>
+
+  <footer>TECHFEST 2026 · NEXUS — built for the people who build. © SRM University–AP</footer>
+</main>
+
+<!-- track detail modal -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="code" id="modalCode">AI</div>
+    <h3 id="modalTitle">Track</h3>
+    <p id="modalDesc"></p>
+    <div class="evs" id="modalEvents"></div>
+    <button class="btn ghost modal-close" id="modalClose">Close</button>
+  </div>
+</div>
+
+<!-- ===== Three.js r128 (bundled, runs offline) + bloom chain ===== -->
+<script src="vendor/three.min.js"></script>
+<script src="vendor/Pass.js"></script>
+<script src="vendor/shaders/CopyShader.js"></script>
+<script src="vendor/shaders/LuminosityHighPassShader.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/MaskPass.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
